@@ -30,7 +30,10 @@ void show_cpu() {
 
     while (fgets(line, sizeof(line), file)) {
         if (strncmp(line, "model name", 10) == 0) {
-            printf("CPU: %s", strchr(line, ':') + 2);
+           char *value = strchr(line, ':');
+if (value != NULL) {
+    printf("CPU: %s", value + 2);
+}
             break;
         }
     }
@@ -52,7 +55,7 @@ int main() {
     printf("Kernel Version: %s\n", system_info.release);
     printf("Architecture: %s\n", system_info.machine);
 
-    show_cpu();
+    show_cpu();p
     show_memory();
 
     return 0;
